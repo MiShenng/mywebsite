@@ -1,0 +1,399 @@
+%
+%Academic CV LaTeX Template
+% Author: Dubasi Pavan Kumar
+% LinkedIn: https://www.linkedin.com/in/im-pavankumar/
+% License: MIT
+%
+% For errors, suggestions, or improvements, please contact:
+% Email: pavankumard.pg19.ma@nitp.ac.in
+%
+
+\documentclass[a4paper,11pt]{article}
+
+% Package imports
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% Match the reference CV while keeping all existing entry sizes consistent.
+\renewcommand{\normalsize}{\fontsize{10.5bp}{13.5bp}\selectfont}
+\renewcommand{\small}{\normalsize}
+\renewcommand{\footnotesize}{\normalsize}
+\usepackage{fontawesome5}
+
+% Color definitions
+\definecolor{darkblue}{RGB}{0,0,139}
+
+% Page layout
+\setlength{\multicolsep}{0pt} 
+\pagestyle{empty}
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=1cm}
+
+% Hyperlink setup (moved after fancyhdr to address warning)
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=darkblue,
+    filecolor=darkblue,
+    urlcolor=darkblue,
+}
+
+% Custom box settings
+\usepackage[most]{tcolorbox}
+\tcbset{
+    frame code={},
+    center title,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=0pt,
+    colback=gray!20,
+    colframe=white,
+    width=\dimexpr\textwidth\relax,
+    enlarge left by=-2mm,
+    boxsep=4pt,
+    arc=0pt,outer arc=0pt,
+}
+
+% URL style
+\urlstyle{same}
+
+% Text alignment
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \bfseries\raggedright\fontsize{12bp}{14.4bp}\selectfont
+}{}{0em}{\MakeUppercase}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{8.665bp}{5bp}
+
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+    \resumeSubItem{#1}{#2\hfill #3}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabularx}{0.98\textwidth}[t]{@{}L r@{}}
+        \textbf{#1} & \footnotesize{#4} \\
+        \small\textit{#3} &  \footnotesize\textit{#2}\\
+    \end{tabularx}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\Needspace{5\baselineskip}
+\item
+    \textbf{#1}\\[1.65bp]
+    \begin{tabularx}{0.98\textwidth}[t]{@{}X r@{}}
+        \small #2 & \footnotesize #3\hspace{1mm}#4
+    \end{tabularx}
+    \vspace{-1mm}
+}
+
+% APA-style citation paragraph; keep the following research summary with it.
+\newcommand{\resumeAPA}[1]{
+\Needspace{5\baselineskip}
+\item
+    {\setlength{\parindent}{0pt}\noindent
+    \parshape=2 0pt \linewidth 12.7mm \dimexpr\linewidth-12.7mm\relax
+    #1\par}
+    \vspace{-1mm}
+}
+
+\newcommand{\resumeExperience}[4]{
+\item
+    \textbf{#1}\\[1.65bp]
+    \begin{tabularx}{0.98\textwidth}[t]{@{}X r@{}}
+        \small\textit{#3} & \footnotesize #4\hspace{1mm}#2
+    \end{tabularx}
+    \vspace{-1mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}}
+
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\circ$}}$}
+
+% Fixed left margins so every bullet sits at a deterministic column.
+% Using leftmargin=* made the bullet x-position depend on each item's content
+% (the tabularx body), so entry bullets drifted between sections and did not
+% line up. Explicit margins pin the entry bullets and the nested item bullets.
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=3.4mm,labelsep=1mm]}
+\newcommand{\resumeEducationListStart}{\begin{itemize}[leftmargin=3.4mm,labelsep=1mm,topsep=0pt,partopsep=0pt,itemsep=1mm,parsep=0pt]}
+\newcommand{\resumeProjectListStart}{\begin{itemize}[leftmargin=0mm,label={},topsep=0pt,partopsep=0pt,itemsep=1.2mm,parsep=0pt]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=3.4mm,topsep=0pt,partopsep=0pt,itemsep=3.9bp,parsep=0pt,rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=3.6mm,labelsep=1mm,topsep=0pt,partopsep=0pt,before=\vspace{4.65bp},itemsep=0.5mm]}
+\newcommand{\resumeEducationItemListStart}{\begin{itemize}[leftmargin=3.6mm,labelsep=1mm,topsep=0pt,partopsep=0pt,before=\vspace{3.4bp},itemsep=0.3mm,parsep=0pt]}
+\newcommand{\resumeProjectItemListStart}{\begin{itemize}[leftmargin=4mm,label=\textbullet,topsep=0pt,partopsep=0pt,before=\vspace{4.65bp},itemsep=0.4mm]\small}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-3mm}}
+\newcommand{\resumeEducationListEnd}{\end{itemize}}
+\newcommand{\resumeProjectListEnd}{\end{itemize}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\resumeEducationItemListEnd}{\end{itemize}}
+\newcommand{\resumeProjectItemListEnd}{\end{itemize}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+
+% Commands for icon sizing and positioning
+\newcommand{\socialicon}[1]{\raisebox{-0.05em}{\resizebox{!}{1em}{#1}}}
+\newcommand{\ieeeicon}[1]{\raisebox{-0.3em}{\resizebox{!}{1.3em}{#1}}}
+
+% Font options
+\newcommand{\headerfonti}{\fontfamily{phv}\selectfont} % Helvetica-like (similar to Arial/Calibri)
+\newcommand{\headerfontii}{\fontfamily{ptm}\selectfont} % Times-like (similar to Times New Roman)
+\newcommand{\headerfontiii}{\fontfamily{ppl}\selectfont} % Palatino (elegant serif)
+\newcommand{\headerfontiv}{\fontfamily{pbk}\selectfont} % Bookman (readable serif)
+\newcommand{\headerfontv}{\fontfamily{pag}\selectfont} % Avant Garde-like (similar to Trebuchet MS)
+\newcommand{\headerfontvi}{\fontfamily{cmss}\selectfont} % Computer Modern Sans Serif
+\newcommand{\headerfontvii}{\fontfamily{qhv}\selectfont} % Quasi-Helvetica (another Arial/Calibri alternative)
+\newcommand{\headerfontviii}{\fontfamily{qpl}\selectfont} % Quasi-Palatino (another elegant serif option)
+\newcommand{\headerfontix}{\fontfamily{qtm}\selectfont} % Quasi-Times (another Times New Roman alternative)
+\newcommand{\headerfontx}{\fontfamily{bch}\selectfont} % Charter (clean serif font)
+
+\begin{document}
+% Allow page breaks anywhere: fill page 1 completely and let sections
+% continue onto the next page (no widow/orphan/heading-break protection).
+\raggedbottom
+\widowpenalty=0
+\clubpenalty=0
+\interlinepenalty=0
+\brokenpenalty=0
+\predisplaypenalty=0
+\postdisplaypenalty=0
+\interfootnotelinepenalty=0
+% Forbid breaking right before a section heading, so a heading is never
+% pushed to the next page on its own; the page fills and breaks mid-section.
+\makeatletter
+\@secpenalty=10000
+\makeatother
+\normalfont\normalsize
+
+% Shift only the first page without changing its line or page breaks.
+\advance\voffset by 10bp
+\AddToHookNext{shipout/after}{\global\advance\voffset by -10bp}
+
+% Header
+\begin{center}
+    {\fontsize{22bp}{20.4bp}\selectfont\textbf{ZIHAO LI}}
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \fontsize{12bp}{12bp}\selectfont{
+    +86 13618297005 | \href{mailto:chiselli@outlook.com}{chiselli@outlook.com} |
+    \href{https://chiselli.com}{chiselli.com}
+    }
+\end{center}
+\vspace{-6mm}
+
+\begin{center}
+    \fontsize{12bp}{12bp}\selectfont{
+    \socialicon{\faGithub} \href{https://github.com/MiShenng}{MiShenng} | 
+    \socialicon{\faFacebookF} \href{https://www.facebook.com/profile.php?id=61580511956572}{Zihao Li}
+    }
+\end{center}
+\vspace{-3.5mm}
+
+%----------------------------------------------------------------------------------------
+%   EDUCATION
+%----------------------------------------------------------------------------------------
+\section{\textbf{Education}}
+\resumeEducationListStart
+
+\resumeSubheading
+{Lanzhou University}{Lanzhou}
+{B.A. in Journalism}{Sep. 2023 - Jun. 2027}
+\resumeEducationItemListStart
+\item \textbf{Relevant Coursework:} New Media User Analysis (95), Media Criticism (95), Research Methods in Communication Studies (95), Data Journalism (95), Public Opinion (94), Introduction to Communication (95), Communication Psychology (91)
+\item \textbf{GPA:} \href{https://www.chiselli.com/media/pdfs/Lizihao_Transcript.pdf}{4.07/5}
+\resumeEducationItemListEnd
+
+\resumeSubheading
+{National Taiwan Normal University}{Taipei}
+{Exchange Student}{Aug. 2025 - Dec. 2025}
+\resumeEducationItemListStart
+\item \textbf{Relevant Coursework:} New Media and Society Seminar (A), Research Method of Social Science (A), Visual Culture and Communication (A-)
+\item \textbf{GPA:} \href{https://www.chiselli.com/media/pdfs/taiwan_transcript.pdf}{3.9/4.0}
+\resumeEducationItemListEnd
+
+\resumeEducationListEnd
+
+%----------------------------------------------------------------------------------------
+%   PUBLICATIONS
+%----------------------------------------------------------------------------------------
+\section{\textbf{Peer-reviewed publications \& Conference Papers}}
+\resumeProjectListStart
+
+% Full title: Don’t be too calm: How does the combination of visual and textual frames influence expressions of anger in short video comment sections?
+\resumeAPA
+  {\textbf{Li, Z.} (2026). \textit{Don’t be too calm: How does the combination of visual and textual frames influence expressions of anger in short video comment sections?} [Conference paper]. AEJMC. [\href{https://github.com/MiShenng/visual_textual_frames_anger}{\faGithub}]}
+\resumeProjectItemListStart
+  \item Developed an AI-agent-based approach to automate the analysis of visual and textual affective frames in short videos. Used machine learning to measure anger in audience comments and examined associations between multimodal frame combinations and anger around a controversial Chinese policy.
+  \item Found that visual and textual frames tended to align and were independently associated with audience anger. A two-way ANOVA showed significant main effects for both modalities but no significant interaction.
+\resumeProjectItemListEnd
+
+% Full title: Generation, Negotiation, and Connection: Participatory Curation and Platformized Production of Urban Digital Memory on Short Video Platforms
+\resumeAPA
+  {Xiao, M., Zhao, R., \& \textbf{Li, Z.} (2026). \textit{Generation, negotiation, and connection: Participatory curation and platformized production of urban digital memory on short video platforms} [Conference paper]. Chinese Platform Studies Academic Workshop.}
+\resumeProjectItemListStart
+  \item Conducted computational analysis for a study of urban digital memory on Douyin. Collected and preprocessed video and comment data, developed a customized local place-name dictionary, and applied BERTopic, NMF, and topic similarity analysis to identify recurring discourse topics and examine semantic relationships.
+  \item Drawing on Hoskins' connective memory theory, the study shows how participatory interactions transform personal memories into shared urban narratives, while visual content connects users across generations and regions.
+\resumeProjectItemListEnd
+
+\resumeProjectListEnd
+
+
+%----------------------------------------------------------------------------------------
+\section{\textbf{Working Papers}}
+\resumeProjectListStart
+
+\resumeAPA
+  {Li, X., \& \textbf{Li, Z.} (n.d.). \textit{Moral cues in visual misinformation: Visual event schemas and the moral reorientation of authentic images} [Manuscript in preparation]. [\href{https://github.com/MiShenng/moral-images}{\faGithub}]}
+\resumeProjectItemListStart
+  \item Combined Moral Foundations Theory with visual event schemas to examine how false captions reconstruct the moral meanings of authentic images in cheap fakes, providing a framework for understanding image--text interactions in multimodal misinformation.
+  \item Contributed to research design, data collection, analysis, and manuscript writing. Paired false claims with the original contexts of corresponding images, extracted variables using computer vision, and conducted latent class analysis and linear regression.
+\resumeProjectItemListEnd
+
+% Full title: From Emotion to Hostility: Discrete Negative Emotions and Gender-Directed Incivility in Chinese Gender-Issue Short Videos
+\resumeAPA
+  {\textbf{Li, Z.} (n.d.-a). \textit{From emotion to hostility: Discrete negative emotions and gender-directed incivility in Chinese gender-issue short videos} [Manuscript under review for ICA 2027]. [\href{https://github.com/MiShenng/Gender-Polarization-and-Hate-Speech}{\faGithub}]}
+\resumeProjectItemListStart
+  \item Studied gender-related discussions on Douyin using a multimodal emotion model to measure discrete negative emotions as predictors. Coded video topics and narrative techniques as moderators using a large vision model. Developed a supervised classifier to identify incivility and toxic comments targeting women and men. Applied binomial regression and interaction tests to examine emotion--incivility associations.
+  \item Found that anger was positively associated with incivility and fear negatively associated, with both associations moderated by video topics and selected narrative techniques. Across all topics, toxic comments targeting women outnumbered those targeting men.
+\resumeProjectItemListEnd
+
+% Full title: See It, Click It? How Visual Clickbait Shapes Stratified User Engagement in Health-Related Videos on China's Bilibili
+\resumeAPA
+  {\textbf{Li, Z.} (n.d.-b). \textit{See it, click it? How visual clickbait shapes stratified user engagement in health-related videos on China\textquotesingle{}s Bilibili} [Manuscript under review for ICA 2027]. [\href{https://github.com/MiShenng/Bilibili-Health-Visual-Clickbait}{\faGithub}]}
+\resumeProjectItemListStart
+  \item Examined visual clickbait in health-related Bilibili videos using computational methods. Collected thumbnails and engagement data, using LLM-assisted coding and Chinese-CLIP to measure visual cues and thumbnail--title congruence. Applied negative binomial regression to examine engagement outcomes.
+  \item Found that binary clickbait measures may obscure differences among visual strategies. Clickbait was positively associated with views; after adjusting for view counts, it was negatively associated with likes, coins, favorites, and shares, highlighting differences between attention and deeper engagement.
+\resumeProjectItemListEnd
+
+\resumeProjectListEnd
+
+%----------------------------------------------------------------------------------------
+%   RESEARCH EXPERIENCE
+%----------------------------------------------------------------------------------------
+\section{\textbf{Research Experience}}
+\resumeProjectListStart
+
+% Full title: A Study on Discourse Construction and Visual Narrative Strategies in the New Mainstream Media Environment of the Converged Media Era
+\resumeExperience
+  {Discourse Construction and Visual Narratives in Converged Media}{{}[\href{https://github.com/MiShenng/An_Analysis_of_Environmental_Discourse_in_Peoples_Daily}{\textcolor{darkblue}{\faGlobe}}]}
+  {Research Assistant \textbar{} PI: Xinxin Li, Lanzhou University}{Dec. 2024 - Apr. 2025}
+\resumeItemListStart
+  \item Built a dataset of \textit{People's Daily} environmental reporting from 1949 to the present and developed an LLM-based automated coding pipeline. Using Fairclough's discourse analysis framework and the history of China's environmental policies, identified distinct phases of environmental discourse and developed the findings into a research paper.
+  \item Developed a web crawler to collect environmental posts published by \textit{People's Daily} on Weibo and compared them with its print editions to examine differences in environmental reporting across platforms.
+\resumeItemListEnd
+
+% Full title: A Study on the ``Human-Machine Co-creation'' Mechanism and Innovative Practices in AI-Empowered Cultural Narratives Along the Silk Road
+\resumeExperience
+  {Human-Machine Co-creation in AI-Empowered Silk Road Cultural Narratives}
+  {}
+  {Research Assistant \textbar{} PI: Xinxin Li, Lanzhou University}{Mar. 2025 - May. 2025}
+\resumeItemListStart
+\item Compiled and organized narrative materials on the historical development of the Silk Road.
+\item Synthesized research trends in Silk Road studies across multiple social science disciplines and developed them into a comprehensive literature review.
+\resumeItemListEnd
+
+\resumeExperience
+  {Lanzhou Bathing Assistant: Seeing Aging at Mobile Bathhouses}{{}[\href{https://mp.weixin.qq.com/s/s2g08dymkUmCNVC3X7gi9g}{\textcolor{darkblue}{\faGlobe}}]}
+  {Field Research \textbar{} Advisor: Shiping, Lanzhou University}{Aug. 2024 - Jan. 2025}
+\resumeItemListStart
+  \item Conducted ethnographic fieldwork on Lanzhou's emerging in-home elder-bathing industry, examining bodily dignity and social invisibility among disabled and bedridden older adults under China's home-based eldercare model.
+  \item Combined participant observation with semi-structured interviews involving the company founder, bathing assistants, eldercare-center managers, and family caregivers. Analyzed how demographic change, local climate, economic conditions, bathing culture, and attitudes toward aging shaped the industry’s development in northwest China. Produced an in-depth research report and short video documentary.
+\resumeItemListEnd
+
+\resumeExperience
+  {Why Do College Students Have a Particular Affinity for Life ``Within the System''?}
+  {}
+  {Student Research \textbar{} Advisor: Zhangchi, Lanzhou University}{Apr. 2024 - Apr. 2025}
+\resumeItemListStart
+  \item Investigated Chinese college students' growing preference for public-sector employment through survey research. Contributed to questionnaire design, data collection, and statistical analysis to identify key predictors of career choices.
+  \item Conducted semi-structured interviews to complement survey findings, exploring the motivations behind young Chinese people's preference for civil-service positions and developing evidence-based policy recommendations.
+\resumeItemListEnd
+
+\resumeProjectListEnd
+
+
+%----------------------------------------------------------------------------------------
+%   AWARDS
+%----------------------------------------------------------------------------------------
+\section{\textbf{Selected Awards and Honors}}
+\resumeHeadingSkillStart
+\resumePOR{China Data Journalism Competition}
+    {, Second Prize [\href{https://www.chiselli.com/categories/data-journalism-projects/}{\textcolor{darkblue}{\faGlobe}}]}
+    {Nov. 2025}
+\resumePOR{China Statistical Modeling Competition, Lanzhou University Campus Round}
+    {, Second Prize [\href{https://github.com/MiShenng/Mathematics_and_Statistical_Modeling_Competition_Record/tree/main/2026_China_Statistical_Modeling_Competition}{\textcolor{darkblue}{\faGlobe}}]}
+    {May. 2026}
+\resumePOR{Central China Mathematical Modeling Competition}
+    {, Second Prize [\href{https://github.com/MiShenng/Mathematics_and_Statistical_Modeling_Competition_Record/tree/main/2026_Huazhong_Cup_Mathematical_Modeling_Competition}{\textcolor{darkblue}{\faGlobe}}]}
+    {May. 2026}
+\resumePOR{China University Campus Media Competition}
+    {, Public Service Communication Award [\href{https://www.chiselli.com/images/\%E6\%A0\%A1\%E5\%9B\%AD\%E5\%AA\%92\%E4\%BD\%93\%E5\%A4\%A7\%E8\%B5\%9B.jpg}{\textcolor{darkblue}{\faGlobe}}]}
+    {Nov. 2025}
+\resumePOR{14th China Tower Journalists' Day}
+    {, Grand Prize in the Communications Category [\href{https://www.chiselli.com/images/\%E9\%93\%81\%E5\%A1\%94\%E8\%AE\%B0\%E8\%80\%85\%E8\%8A\%82.jpg}{\textcolor{darkblue}{\faGlobe}}]}
+    {Dec. 2025}
+\resumePOR{Lanzhou University Outstanding Student Scholarship}
+    { [\href{https://www.chiselli.com/images/\%E4\%B8\%89\%E7\%AD\%89\%E5\%A5\%96\%E5\%AD\%A6\%E9\%87\%91.jpg}{\textcolor{darkblue}{\faGlobe}}]}
+    {Sep. 2023 - Sep. 2024}
+\resumeHeadingSkillEnd
+
+%----------------------------------------------------------------------------------------
+%   SKILLS
+%----------------------------------------------------------------------------------------
+\section{\textbf{Skills}}
+ \resumeHeadingSkillStart
+  \resumeSubItem{Programming:}
+    {R, Python, Web Development (HTML, CSS), AI4SS}
+  \resumeSubItem{Quantitative Methods:}
+    {Fundamentals of probability and statistics, Regression, ANOVA}
+  \resumeSubItem{Computational Methods:}
+    {NLP, Automated content analysis, Topic modeling, Machine learning, Images-as-data}
+  \resumeSubItem{Qualitative Methods:}
+    {Interviews, Coding, Content analysis, Field research}
+  \resumeSubItem{Languages:}
+    {Mandarin (Native), English (TOEFL iBT: 5.0/6.0 (equivalent to 100/120; CEFR C1))}
+  \resumeSubItem{Production Tools:}
+    {\LaTeX, Microsoft Office Suite, Photography}
+ \resumeHeadingSkillEnd
+
+\end{document}

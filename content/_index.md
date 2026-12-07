@@ -40,7 +40,7 @@ title: Home
 <section class="academic-section" aria-labelledby="conference-presentations">
 <h2 id="conference-presentations" class="academic-section-title">Academic Presentations</h2>
 <article class="academic-entry">
-<p class="academic-citation"><strong>Li, Zihao.</strong> <a class="academic-title-link" href="https://github.com/MiShenng/visual_textual_frames_anger">Should I Stay Calm: How Does the Combination of Visual and Textual Frames Influence Expressions of Anger in Short Video Comment Sections?</a></p>
+<p class="academic-citation"><strong>Li, Zihao.</strong> <a class="academic-title-link" href="https://github.com/MiShenng/visual_textual_frames_anger">Don’t be too calm: How does the combination of visual and textual frames influence expressions of anger in short video comment sections?</a></p>
 <p class="academic-conference"><em>AEJMC</em> · Visual Communication Division</p>
 <p class="academic-location">New Orleans, LA, United States · 2026</p>
 </article>
