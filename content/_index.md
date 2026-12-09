@@ -54,7 +54,6 @@ title: Home
 <h2 id="working-papers" class="academic-section-title">Working Paper</h2>
 <article class="academic-entry">
 <p class="academic-citation"><strong>Li, Zihao.</strong> <a class="academic-title-link" href="https://github.com/MiShenng/Bilibili-Health-Visual-Clickbait">See It, Click It? How Visual Clickbait Shapes Stratified User Engagement in Health-Related Videos on China's Bilibili.</a></p>
-<p class="academic-conference"><em>Undergraduate Thesis</em></p>
 <p class="academic-secondary">A draft paper submitted to ICA 2027</p>
 </article>
 <article class="academic-entry">
@@ -62,7 +61,8 @@ title: Home
 <p class="academic-secondary">A draft paper submitted to ICA 2027</p>
 </article>
 <article class="academic-entry">
-<p class="academic-citation">Li, Xinxin &amp; <strong>Li, Zihao.</strong> <span class="academic-title">The Deception of the Real: Moralized Visual Cues in Out-of-Context Visual Misinformation.</span></p>
+<p class="academic-citation">Li, Xinxin &amp; <strong>Li, Zihao.</strong> <a class="academic-title-link" href="https://github.com/MiShenng/moral_images">Moral Cues in Visual Disinformation: Visual Event Schemas and Moral Recontextualization of Authentic Images.</a></p>
+<p class="academic-conference"><em>Undergraduate Thesis</em></p>
 <p class="academic-secondary">Manuscript in Preparation</p>
 </article>
 </section>
