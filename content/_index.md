@@ -5,7 +5,7 @@ title: Home
 <div class="homepage">
 <aside class="home-aside">
 <figure class="home-profile-photo">
-<img src="/images/profile/portrait.jpg" alt="Li Zao wearing a cycling helmet outdoors">
+<img src="/images/profile/portrait.jpg" alt="Zihao Li wearing a cycling helmet outdoors">
 </figure>
 <section class="home-research" aria-labelledby="research-interests">
 <h2 id="research-interests">Research Interests</h2>
