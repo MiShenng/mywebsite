@@ -1,6 +1,9 @@
 ---
 title: "首页"
 type: nolisting
+_build:
+  render: never
+  list: never
 ---
 
 {{<figure src="/images/travel/sayram-lake.jpg" title="摄于中国新疆赛里木湖" width="600">}}
